@@ -25,42 +25,55 @@ public:
     void begin(uint8_t pin) {
         _pin = pin;
         gpio_reset_pin((gpio_num_t)_pin);
-        pinMode(_pin, INPUT_PULLUP);
+        gpio_set_pull_mode((gpio_num_t)_pin, GPIO_PULLUP_ONLY);
+        gpio_set_level((gpio_num_t)_pin, 1);
+        gpio_set_direction((gpio_num_t)_pin, GPIO_MODE_INPUT_OUTPUT_OD);
+        delayMicroseconds(50);
     }
 
     uint8_t pin() const { return _pin; }
 
-    bool reset() {
-        pinMode(_pin, INPUT_PULLUP);
+    bool isLineIdleHigh() const {
+        return gpio_get_level((gpio_num_t)_pin) == 1;
+    }
+
+    // Returns: 0 = presence detected, 1 = line idle HIGH (no presence), 2 = line stuck LOW (shorted)
+    uint8_t resetWithDiag() {
+        gpio_set_level((gpio_num_t)_pin, 1);
+        delayMicroseconds(5);
         uint8_t retries = 125;
-        while (digitalRead(_pin) == 0) {
-            if (--retries == 0) return false;
+        while (gpio_get_level((gpio_num_t)_pin) == 0) {
+            if (--retries == 0) return 2; // Stuck LOW!
             delayMicroseconds(2);
         }
         portENTER_CRITICAL(&_mux);
-        digitalWrite(_pin, LOW);
-        pinMode(_pin, OUTPUT);
+        gpio_set_level((gpio_num_t)_pin, 0);
         delayMicroseconds(480);
-        pinMode(_pin, INPUT_PULLUP);
+        gpio_set_level((gpio_num_t)_pin, 1);
         delayMicroseconds(70);
-        bool presence = (digitalRead(_pin) == LOW);
+        bool presence = (gpio_get_level((gpio_num_t)_pin) == 0);
         portEXIT_CRITICAL(&_mux);
         delayMicroseconds(410);
-        return presence;
+        return presence ? 0 : 1;
+    }
+
+    bool reset() {
+        return resetWithDiag() == 0;
     }
 
     void writeBit(uint8_t v) {
-        portENTER_CRITICAL(&_mux);
-        digitalWrite(_pin, LOW);
-        pinMode(_pin, OUTPUT);
         if (v & 1) {
+            portENTER_CRITICAL(&_mux);
+            gpio_set_level((gpio_num_t)_pin, 0);
             delayMicroseconds(6);
-            pinMode(_pin, INPUT_PULLUP);
+            gpio_set_level((gpio_num_t)_pin, 1);
             portEXIT_CRITICAL(&_mux);
             delayMicroseconds(64);
         } else {
+            portENTER_CRITICAL(&_mux);
+            gpio_set_level((gpio_num_t)_pin, 0);
             delayMicroseconds(60);
-            pinMode(_pin, INPUT_PULLUP);
+            gpio_set_level((gpio_num_t)_pin, 1);
             portEXIT_CRITICAL(&_mux);
             delayMicroseconds(10);
         }
@@ -68,12 +81,11 @@ public:
 
     uint8_t readBit() {
         portENTER_CRITICAL(&_mux);
-        digitalWrite(_pin, LOW);
-        pinMode(_pin, OUTPUT);
+        gpio_set_level((gpio_num_t)_pin, 0);
         delayMicroseconds(3);
-        pinMode(_pin, INPUT_PULLUP);
+        gpio_set_level((gpio_num_t)_pin, 1);
         delayMicroseconds(10);
-        uint8_t r = (uint8_t)digitalRead(_pin);
+        uint8_t r = (uint8_t)gpio_get_level((gpio_num_t)_pin);
         portEXIT_CRITICAL(&_mux);
         delayMicroseconds(53);
         return r;
@@ -178,40 +190,62 @@ class TempDs18b20 {
 public:
     static const uint8_t MAX_PROBES = 2;
 
-    bool begin(KartTelemetry &t) {
-        loadCalibration();
+    bool begin(KartTelemetry &t, bool quietRescan = false) {
+        if (!quietRescan) loadCalibration();
 
         // Auto-scan free Left Header 1-Wire pins {15, 16, 8} (GPIO 6 & 7 reserved for INA226/228 I2C!)
         if (_preferredPin == 6 || _preferredPin == 7) _preferredPin = DS18B20_DEFAULT_PIN;
         const uint8_t freePool[4] = { _preferredPin, 15, 16, 8 };
 
         _nSensors = 0;
+        uint8_t prefLineDiag = 1;
         for (int p = 0; p < 4; p++) {
             uint8_t cand = freePool[p];
             if (p > 0 && cand == _preferredPin) continue;
-            if (scanPinForProbes(cand)) {
+            uint8_t diag = 1;
+            if (scanPinForProbes(cand, diag)) {
                 _activePin = cand;
+                prefLineDiag = 3; // Probe active
                 break;
             }
+            if (cand == _preferredPin) prefLineDiag = diag;
         }
 
-        t.ds18Pin   = _activePin;
-        t.ds18Count = _nSensors;
-        t.ds18Ready = (_nSensors > 0);
+        if (_nSensors == 0) {
+            _activePin = _preferredPin;
+            _ow.begin(_activePin);
+        }
+
+        t.ds18Pin          = _activePin;
+        t.ds18LineState    = (_nSensors > 0) ? 3 : prefLineDiag;
+        t.ds18Count        = _nSensors;
+        t.ds18Ready        = (_nSensors > 0);
         t.ds18MotorPresent = (_nSensors >= 2);
 
         if (_nSensors == 0) {
-            USB_OUT.println(F("[DS18B20] No probe detected on free 1-Wire pins {15,16,8}. Check 4.7k pull-up to 3V3!"));
+            if (!quietRescan) {
+                if (prefLineDiag == 2) {
+                    USB_OUT.printf("[DS18B20] GPIO %u STUCK LOW (0V)! Check DATA/GND wiring short.\n", _activePin);
+                } else {
+                    USB_OUT.printf("[DS18B20] No probe presence on {15,16,8} (GPIO %u idle=3.3V HIGH). Check DATA wire & 4.7k pull-up!\n", _activePin);
+                }
+            }
             return false;
         }
 
         configureResolution(DS18B20_RESOLUTION_BITS);
         _convWaitMs = 385; // 11-bit max = 375 ms + 10 ms safety margin
 
-        // Perform initial conversion on boot so BIST & first packet have valid temperature
-        triggerConversionAll();
-        delay(_convWaitMs);
-        collectTemperatures(t);
+        // Perform initial conversion on boot (only block on initial boot, not background rescan!)
+        if (!quietRescan) {
+            triggerConversionAll();
+            delay(_convWaitMs);
+            collectTemperatures(t);
+        } else {
+            triggerConversionAll();
+            _convStartMs = millis();
+            _state = ST_CONVERTING;
+        }
 
         USB_OUT.printf("[DS18B20] %u probe(s) ready on GPIO %u | Ctrl=%.2fC (ROM0=%s) | Motor=%s\n",
                        _nSensors, _activePin, t.ds18CtrlC, romToHex(0).c_str(),
@@ -228,7 +262,7 @@ public:
             if (_nSensors == 0) {
                 if (now - _lastRescanMs >= 4000) {
                     _lastRescanMs = now;
-                    begin(t);
+                    begin(t, true); // Silent background hot-plug rescan (no serial spam!)
                 }
                 return;
             }
@@ -239,6 +273,7 @@ public:
                 _failedCycles = 0;
                 _nSensors = 0;
                 t.ds18Ready = false;
+                t.ds18LineState = 1;
             }
         } else if (_state == ST_CONVERTING && (now - _convStartMs >= _convWaitMs)) {
             uint8_t validCount = collectTemperatures(t);
@@ -247,9 +282,11 @@ public:
                     _failedCycles = 0;
                     _nSensors = 0;
                     t.ds18Ready = false;
+                    t.ds18LineState = 1;
                 }
             } else {
                 _failedCycles = 0;
+                t.ds18LineState = 3;
             }
             _state = ST_WAIT;
         }
@@ -354,10 +391,24 @@ private:
         }
     }
 
-    bool scanPinForProbes(uint8_t gpioPin) {
+    bool scanPinForProbes(uint8_t gpioPin, uint8_t &lineDiagOut) {
         _ow.begin(gpioPin);
-        delayMicroseconds(150);
-        if (!_ow.reset()) return false;
+        delayMicroseconds(250); // Allow external 4.7k pull-up + cable capacitance to settle cleanly
+        uint8_t rstCode = _ow.resetWithDiag();
+        if (rstCode == 2) {
+            lineDiagOut = 2; // Stuck LOW
+            return false;
+        }
+        if (rstCode != 0) {
+            // Try one more reset pulse in case probe just woke from power-on
+            delayMicroseconds(200);
+            rstCode = _ow.resetWithDiag();
+            if (rstCode != 0) {
+                lineDiagOut = (rstCode == 2) ? 2 : 1;
+                return false;
+            }
+        }
+        lineDiagOut = 3;
 
         _ow.resetSearch();
         uint8_t addr[8];
@@ -370,7 +421,21 @@ private:
                 found++;
             }
         }
+
+        // Single-probe direct Read-ROM (0x33) fallback for clone DS18B20 chips that quirk on Search-ROM (0xF0)
+        if (found == 0 && _ow.reset()) {
+            _ow.writeByte(0x33); // Read ROM (works whenever 1 probe is on the pin)
+            for (uint8_t b = 0; b < 8; b++) addr[b] = _ow.readByte();
+            if (addr[0] != 0x00 && addr[0] != 0xFF &&
+                OneWireEsp32S3::crc8(addr, 7) == addr[7] &&
+                (addr[0] == 0x28 || addr[0] == 0x10 || addr[0] == 0x22 || addr[0] == 0x3B || addr[0] == 0x42)) {
+                memcpy(_rom[0], addr, 8);
+                found = 1;
+            }
+        }
+
         _nSensors = found;
+        if (_nSensors == 0) lineDiagOut = 1;
         return (_nSensors > 0);
     }
 

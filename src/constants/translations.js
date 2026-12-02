@@ -54,7 +54,22 @@ export const translations = {
     // Works section
     myWork: "My work",
     projects: "Projects.",
-    projectsDescription: "Following projects showcase my skills and experience through real-world examples of my work. Each project is briefly described with links to code repositories and live demos in it. It reflects my ability to solve complex problems, work with different technologies, and manage projects effectively.",
+    projectsDescription: "Following projects showcase my skills and experience through real-world examples of my work. Each project is briefly described with links to code repositories and live demos in it. Use the engineering & technology category filters below to navigate by domain.",
+    readMore: "Read more",
+    showLess: "Show less",
+    showingProjects: "Showing",
+    ofProjects: "of",
+    projectsLabel: "projects",
+    projectCategories: {
+      "All": "All Projects",
+      "IoT & Embedded": "IoT & Embedded Systems",
+      "AI & ML": "AI, Agents & RAG",
+      "Mechanical Eng.": "Mechanical Eng., CAD & CFD",
+      "Web Dev": "Full-Stack & 3D WebGL",
+      "Databases & Cloud": "Databases, Vector & Cloud",
+      "Data Science & BI": "Data Science, BI & Analytics",
+      "Automation": "Automation & Scripting",
+    },
 
     // Feedbacks section
     whatOthersSay: "What others say",
@@ -115,7 +130,22 @@ export const translations = {
     // Works section
     myWork: "Mi trabajo",
     projects: "Proyectos.",
-    projectsDescription: "Los siguientes proyectos muestran mis habilidades y experiencia a través de ejemplos prácticos de mi trabajo. Cada proyecto está brevemente descrito e incluye enlaces a repositorios de código y demostraciones en vivo. Esto refleja mi capacidad para resolver problemas complejos, trabajar con diferentes tecnologías y gestionar proyectos de manera eficiente.",
+    projectsDescription: "Los siguientes proyectos muestran mis habilidades y experiencia a través de ejemplos reales de ingeniería y desarrollo. Cada proyecto incluye enlaces a repositorios de código y demostraciones interactivas en vivo. Usa los filtros de categorías de ingeniería y tecnología para navegar por especialidad.",
+    readMore: "Leer más",
+    showLess: "Ver menos",
+    showingProjects: "Mostrando",
+    ofProjects: "de",
+    projectsLabel: "proyectos",
+    projectCategories: {
+      "All": "Todos",
+      "IoT & Embedded": "IoT y Sistemas Embebidos",
+      "AI & ML": "IA, Agentes y RAG",
+      "Mechanical Eng.": "Ing. Mecánica, CAD y CFD",
+      "Web Dev": "Full-Stack y 3D WebGL",
+      "Databases & Cloud": "Bases de Datos, Vectores y Cloud",
+      "Data Science & BI": "Ciencia de Datos, BI y Analítica",
+      "Automation": "Automatización y Scripting",
+    },
 
     // Feedbacks section
     whatOthersSay: "Lo que otros dicen",

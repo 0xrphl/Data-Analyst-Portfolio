@@ -67,6 +67,14 @@ export default function IoTVehicleTelemetry() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <a
+            href="https://github.com/0xrphl/iot-vehicle-telemetry"
+            target="_blank"
+            rel="noreferrer"
+            className="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all duration-200 border bg-[rgba(56,189,248,0.14)] border-[rgba(56,189,248,0.45)] text-[#38bdf8] hover:bg-[rgba(56,189,248,0.25)]"
+          >
+            ⭐ GitHub Repo ↗
+          </a>
           <button
             onClick={() => setShowDocs((v) => !v)}
             className="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all duration-200 border bg-[rgba(16,185,129,0.14)] border-[rgba(16,185,129,0.45)] text-[#34d399] hover:bg-[rgba(16,185,129,0.25)]"

@@ -29,7 +29,7 @@
 
 struct Sht31Calibration {
     float tempSlope       = 1.0000f;
-    float tempOffset      = 0.0000f;
+    float tempOffset      = SHT31_DEFAULT_TEMP_OFFSET_C; // -1.5 °C bench-calibrated default
     float humSlope        = 1.0000f;
     float humOffset       = 0.0000f;
     bool  psychroCoupling = false;
@@ -439,7 +439,7 @@ private:
         Preferences prefs;
         if (prefs.begin("sht31_cal", true)) {
             _cal.tempSlope       = prefs.getFloat("t_slope", 1.0000f);
-            _cal.tempOffset      = prefs.getFloat("t_off",   0.0000f);
+            _cal.tempOffset      = prefs.getFloat("t_off",   SHT31_DEFAULT_TEMP_OFFSET_C);
             _cal.humSlope        = prefs.getFloat("h_slope", 1.0000f);
             _cal.humOffset       = prefs.getFloat("h_off",   0.0000f);
             _cal.psychroCoupling = prefs.getBool("psy_cpl",  false);

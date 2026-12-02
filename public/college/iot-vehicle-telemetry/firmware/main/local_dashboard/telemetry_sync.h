@@ -303,6 +303,10 @@ public:
 
     void registerCloudSession(KartTelemetry &t, const String &testJson, const String &calJson, GpsSim7672 &modem) {
         _bootTestJson = testJson;
+#if !ENABLE_SUPABASE_SYNC
+        (void)t; (void)calJson; (void)modem;
+        return;
+#else
         String urlStr = String(SUPABASE_URL);
         if (urlStr.indexOf("YOUR_PROJECT_REF") >= 0) return;
         String endpoint = urlStr + "/rest/v1/kart_sessions";
@@ -349,6 +353,7 @@ public:
                 modem.postToSupabaseViaLte(endpoint, SUPABASE_ANON_KEY, sessWithTest);
             }
         }
+#endif
     }
 
     void loop(KartTelemetry &t) {
@@ -378,7 +383,7 @@ public:
                  "\"sht_ok\":%d,\"sht_raw_t\":%.2f,\"sht_raw_h\":%.2f,\"sht_temp\":%.2f,\"sht_hum\":%.2f,"
                  "\"dew_point\":%.2f,\"vpd_kpa\":%.3f,\"abs_hum\":%.2f,\"cond_margin\":%.2f,"
                  "\"sht_sig_t\":%.3f,\"sht_sig_h\":%.2f,\"sht_settled\":%d,\"sht_crc_ok\":%lu,\"sht_crc_err\":%lu,"
-                 "\"ds18_ok\":%d,\"ds18_pin\":%u,\"ds18_cnt\":%u,\"ds18_ctrl\":%.2f,\"ds18_mot\":%.2f,"
+                 "\"ds18_ok\":%d,\"ds18_line\":%u,\"ds18_pin\":%u,\"ds18_cnt\":%u,\"ds18_ctrl\":%.2f,\"ds18_mot\":%.2f,"
                  "\"ina_ok\":%d,\"ina_chip\":%u,\"ina_v\":%.3f,\"ina_shunt_mv\":%.3f,\"ina_a\":%.3f,\"ina_w\":%.2f,\"ina_wh\":%.3f,"
                  "\"ax\":%.3f,\"ay\":%.3f,\"az\":%.3f,\"gx\":%.2f,\"gy\":%.2f,\"gz\":%.2f,"
                  "\"roll\":%.2f,\"pitch\":%.2f,\"yaw\":%.2f,\"peak_g\":%.2f,\"vib\":%.3f,"
@@ -393,7 +398,7 @@ public:
                  t.dewPointC, t.vpdKpa, t.absHumGm3, t.condMarginC,
                  t.shtNoiseTempC, t.shtNoiseHumRh, t.shtSettled ? 1 : 0,
                  (unsigned long)t.shtCrcOk, (unsigned long)t.shtCrcErr,
-                 t.ds18Ready ? 1 : 0, t.ds18Pin, t.ds18Count, t.ds18CtrlC, t.ds18MotorC,
+                 t.ds18Ready ? 1 : 0, t.ds18LineState, t.ds18Pin, t.ds18Count, t.ds18CtrlC, t.ds18MotorC,
                  t.inaReady ? 1 : 0, t.inaChipType, t.inaBusV, t.inaShuntMv, t.inaCurrentA, t.inaPowerW, t.inaEnergyWh,
                  t.ax, t.ay, t.az, t.gx, t.gy, t.gz,
                  t.roll, t.pitch, t.yaw, t.peakG, t.vibRms,
@@ -410,11 +415,30 @@ public:
         unsigned long now = millis();
         if (now - _lastUsbPrintMs >= 1000) {
             _lastUsbPrintMs = now;
-            USB_OUT.println(outBuf);
+            printUsbChunkedLine(outBuf);
         }
     }
 
+    // Writes arbitrary-length lines to ESP32-S3 Native USB CDC in 128-byte slices so the
+    // 256-byte HWCDC TX FIFO NEVER drops ina_v, ds18, IMU attitude, GNSS, or the newline!
+    static void printUsbChunkedLine(const char *str) {
+        if (!USB_OUT) return;
+        size_t len = strlen(str);
+        size_t pos = 0;
+        while (pos < len) {
+            size_t chunk = (len - pos > 128) ? 128 : (len - pos);
+            USB_OUT.write((const uint8_t *)(str + pos), chunk);
+            pos += chunk;
+            if (pos < len) delayMicroseconds(1800);
+        }
+        USB_OUT.write((const uint8_t *)"\r\n", 2);
+    }
+
     bool syncToSupabaseIfDue(KartTelemetry &t, GpsSim7672 &modem) {
+#if !ENABLE_SUPABASE_SYNC
+        (void)t; (void)modem;
+        return false;
+#else
         String urlStr = String(SUPABASE_URL);
         if (urlStr.indexOf("YOUR_PROJECT_REF") >= 0) return false;
 
@@ -468,6 +492,7 @@ public:
             }
         }
         return false;
+#endif
     }
 
 private:

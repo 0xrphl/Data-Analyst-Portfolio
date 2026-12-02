@@ -4,7 +4,7 @@
 
 # 0xraphael.com | AI Engineer & Data Analyst Portfolio
 
-Welcome to my AI Engineer & Data Analyst Portfolio, a visually engaging showcase of my skills and projects. This portfolio, deployed at [0xraphael.com](https://0xraphael.com/), features the **V3.2** version — now showcasing AI agent development, RAG/GraphRAG systems, knowledge base engineering, IoT solar mining systems, and full-stack data solutions alongside traditional data analysis work.
+Welcome to my AI Engineer & Data Analyst Portfolio, a visually engaging showcase of my skills and projects. This portfolio, deployed at [0xraphael.com](https://0xraphael.com/), features the **V3.5** version — showcasing IoT vehicle telemetry & autonomous solar crypto mining systems, AI agent development, RAG/GraphRAG pipelines, 3D WebGL CFD/physics simulations, full-stack web apps, and business intelligence solutions.
 
 ## Purpose
 
@@ -33,13 +33,13 @@ Built with React-Three-Fiber and Tailwind CSS, this portfolio provides an intera
 
 - **Interactive 3D Elements:** Powered by React-Three-Fiber with 3D icosahedron technology balls, category-colored surfaces, and animated backgrounds.
 - **60+ Technology Icons:** Organized into 11 categories (AI & ML, Data Science, Databases, Web Dev, Cloud & DevOps, BI & Spreadsheets, Automation, Mechanical Engineering, IoT & Embedded, Other) with interactive filtering.
-- **Image Carousel Project Cards:** Multi-image carousels with auto-advance (6s) for detailed project showcases.
-- **HuggingFace Integration:** Dual-button project cards with GitHub and HuggingFace dataset links.
+- **Recruiter Category Filter Pills on Projects:** Interactive domain filtering across 8 engineering & tech categories (*All Projects, IoT & Embedded Systems, AI/Agents & RAG, Mechanical Eng./CAD & CFD, Full-Stack & 3D WebGL, Databases/Vector & Cloud, Data Science/BI & Analytics, Automation & Scripting*) with live project counts and EN/ES localization, matching the 3D technology balls palette.
+- **Any-Screen-Width Mobile-Responsive Project Grid & Touch Carousels:** Fluid 1 / 2 / 3-column CSS Grid across `320px+` mobile phones, tablets, laptops, and ultra-wide monitors, featuring touch-swipeable multi-image carousels (up to 16 slides with `1 / N` counter badge), expandable technical descriptions, and live 3D dashboard / GitHub / HuggingFace action buttons.
 - **Multi-Language Support:** Full English/Spanish localization with dynamic language switching across all content.
 - **Glassmorphism & Orb Animations:** Dark orb card effects, animated gradient backgrounds, and glassmorphism transparency across About, Feedbacks, and Contact sections.
 - **Responsive Design:** Tailwind CSS with mobile-optimized 3D rendering, disabled heavy animations on mobile for performance.
 - **Stars Background:** Animated star field in the hero section.
-- **Detailed Project Showcase:** Each project presented with comprehensive descriptions, technology tags, and visualizations.
+- **Detailed Project Showcase:** Curated by engineering difficulty, architecture depth, and real-world impact.
 
 ## Skills and Technologies
 
@@ -87,38 +87,40 @@ Built with React-Three-Fiber and Tailwind CSS, this portfolio provides an intera
 
 ## Projects Highlight
 
-### Solar Crypto Mining Farm — Autonomous Surplus Maximization Control
+### 1. Electric Delta-Kart IoT Telemetry — LilyGO T-SIM7672G 4G LTE + 3D R3F Dashboard
+High-frequency single-vehicle IoT telemetry, **2× remote ESP-NOW ESP32 DevKit wireless nodes** (ACS758 Hall current + magnetic wheel speed / angular velocity), and a **React Three Fiber 3D + Dark Leaflet GPS dashboard** (`1x–1000x` progressive replay, Zoom 13–22) built for an Electric Delta-Kart on the **LilyGO T-SIM7672G V1.1 (`ESP32-S3-WROOM-1 MCN16R8`)** by **UTP × Colombia Racing Team (CRT)**. Features Quad-I2C + 1-Wire instrumentation: TI INA228/INA226 48V DC bus monitor (`V/A/W/Wh` @ 20Hz), Bosch BMI160 6-DOF IMU @ 30Hz with Rodrigues 3D gravity decomposition, Maxim DS3231 TCXO RTC + AT24C32 EEPROM, calibrated Sensirion SHT31-DIS (`-1.5°C` offset + Dew Point), waterproof M12 DS18B20 1-Wire probes, 32GB MicroSD blackbox, adaptive 4G LTE + Multi-GNSS Supabase sync, Power BI (`.pbip`) analytics, and SolidWorks 100%-infill PETG 38.4mm tube clamp CAD.
+- [GitHub](https://github.com/0xrphl/iot-vehicle-telemetry) | [Live 3D Kart Telemetry](https://0xraphael.com/college/iot-vehicle-telemetry)
+
+### 2. Solar Crypto Mining Farm — Autonomous Surplus Maximization Control
 Autonomous ESP32-S3 system that scales Bitcoin mining (0–2001W, 4 miners, 16 profiles) to match real-time solar surplus — zero grid, ever. Reads 6-channel Refoss every 30s, auto-switches profiles via Tasmota relays + CGMiner API, with power-outage recovery and Supabase logging. Features a **live 3D dashboard** with real-time energy gauges, historical charts, mining fleet status, collapsible sidebars, and a password-gated remote admin panel.
 - [GitHub](https://github.com/0xrphl/Solar-crypto-mining-farm-maximization-control) | [Live Dashboard](https://0xraphael.com/solar-mining-cluster)
 
-### USCIS Knowledge Base
+### 3. USCIS Knowledge Base
 A comprehensive RAG-ready knowledge base of **99,489 content chunks** from **4,666 USCIS pages** with OpenAI embeddings (1536-dim). Stored in PostgreSQL+pgvector, Milvus, and Neo4j. Scraped with Firecrawl, visualized with Apple's Embedding Atlas (UMAP clusters), and published on HuggingFace. One-command Docker Compose deployment with 7 services for semantic search and GraphRAG retrieval.
 - [GitHub](https://github.com/0xrphl/USCIS-knowledge-base-full-website) | [HuggingFace Dataset](https://huggingface.co/datasets/0xrphl/USCIS-knowledge-base-full-website)
 
-### Media Assets Marketing AI Agent — LLM + GraphRAG + Embeddings
+### 4. Media Assets Marketing AI Agent — LLM + GraphRAG + Embeddings
 AI-powered LLM image asset library analyzing **420+ marketing images** with Gemini Vision AI. Builds a rich knowledge graph with LightRAG GraphRAG (13,604 entities, 22,958 relationships). Features 5-chunk-per-image ingestion pipeline, Neo4j graph storage, NanoVectorDB with 1536-dim OpenAI embeddings, 5 query modes, and a Vue.js Explorer SPA. Pre-ingested dataset on HuggingFace (~513 MB). Docker Compose deployment.
 - [GitHub](https://github.com/0xrphl/Light-RAG-Marketing-Assets-Agent) | [HuggingFace Dataset](https://huggingface.co/datasets/0xrphl/Light-RAG-Marketing-Assets-Agent)
 
-### MiroFish Neo4j Fork — Multi-Agent AI Prediction Engine
+### 5. MiroFish Neo4j Fork — Multi-Agent AI Prediction Engine
 A fork of MiroFish replacing Zep Cloud with local Neo4j — fully self-hosted multi-agent AI prediction engine for predictive event simulation and agentic parallel consensus. Features LLM-powered ontology generation, agent persona creation, knowledge graph building, and multi-agent debate simulation. Deployed via Docker Compose with Neo4j, ChromaDB, and Whisper ASR.
 - [GitHub](https://github.com/0xrphl/mirofish-neo4j-fork)
 
-### Household Expense Dashboard
-Real-time Streamlit dashboard for couples/households to track shared expenses, income, and debts — powered by Google Sheets and Google Cloud API. Features KPIs, Sankey debt diagrams, interactive Plotly charts, advanced filters, fixed expense tracking, password protection, and CSV export.
-- [GitHub](https://github.com/0xrphl/Streamlit-expenses-tracker-dashboard)
+### 6. 3D Engineering Simulations & Multi-Dataset Analytics Suites
+- **Parker Solar Probe — 3D Mission & Thermodynamic Analysis Dashboard** — WebGL/R3F aerospace CFD & thermal dashboard (`8.86 R☉`, `192 km/s`, Knudsen vs. `1/r²` radiative flux, 3D spacecraft hardware & Keplerian Venus assists) | [GitHub](https://github.com/0xrphl/parker-solar-probe-mission-3D-dashboard-analysis) | [Live 3D Mission](https://0xraphael.com/college/heat-transfer-traslation-paper-3d-dashboard)
+- **CFD/FEM Thermal Simulation — Fourier Heat Transfer PDE Solver** — Real-time 3D finite-difference PDE solver (`∂T/∂t = κ∇²T + q`), volumetric ray-marched rendering & KaTeX derivations | [Live Simulation](https://0xraphael.com/college/heat-transfer)
+- **3D Interactive Hydraulics Laboratory Simulation — Cycle 1** — 4-bench WebGL fluid mechanics digital twin (Bernoulli/Venturi, Jet Impact on Vanes, Minor Losses, Darcy-Weisbach Pipe Friction) | [Live Simulation](https://0xraphael.com/college/hydraulics-lab/cycle1/)
+- **UNGRD Colombia 2025 & Multi-Dataset — SOTA 3D Analytics Nexus** — 4 synchronized 3D WebGL spatial analytics environments (UNGRD, Netflix, 540k+ Online Retail, FMCG Beverages) | [Live 3D Nexus](https://0xraphael.com/college/data-eng-ungrd)
 
-### Duplicate PDF Detection Algorithm
-Pixel-map based duplicate detection system processing **22,000+ PDFs** and **300,000+ pages** monthly using SSIM (Structural Similarity Index). Includes synthetic government-style document generators, comprehensive benchmarks across 37 PDFs and 11 client folders, and professional benchmark charts for accuracy, robustness, and storage impact analysis.
-- [GitHub](https://github.com/0xrphl/Sci-kit-image-duplicate-pdf-image-batches)
-
-### Additional Projects
-- **Google Calendar Events Analysis** — Apps Script + Google Sheets + Looker Studio
-- **Crypto Portfolio Tracker** — Google Sheets + CoinMarketCap API
-- **Budget & Expenses Dashboard** — Google Sheets + Looker Studio
-- **Intake and CRM System** — Google Sheets + Apps Script + Looker Studio + SMS API
-- **Three Stone Diamond Ring** — SOLIDWORKS CAD design with SOLIDWORKS Visualize renders
-- **This Portfolio** — React + Three.js + Tailwind CSS
-- **Solar Mining Cluster Dashboard** — Live 3D Three.js dashboard with Supabase real-time energy data
+### 7. Full-Stack Platforms, Hardware Builds & Data Automation
+- **3D Agora Lab — E-commerce & Engineering Hub** — Full-stack React/Supabase/Google OAuth/Mercado Pago storefront & 3D printing/CAD/IoT engineering portal | [Visit Store](https://3dagoralab.com/store)
+- **ESP32-DIV V2 — Battery Mod & Custom Case Build** — Dual-18650 Li-Ion hardware mod, custom SolidWorks 3D-printed enclosure & Rust firmware flasher | [GitHub](https://github.com/0xrphl/esp32-div-v2-battery-mod)
+- **Duplicate PDF Detection Algorithm** — Pixel-map SSIM pipeline processing **22,000+ PDFs** and **300,000+ pages** monthly with benchmark suites | [GitHub](https://github.com/0xrphl/Sci-kit-image-duplicate-pdf-image-batches)
+- **Household Expense Dashboard** — Real-time Python Streamlit + Plotly Sankey + Google Cloud API shared finance tracker | [GitHub](https://github.com/0xrphl/Streamlit-expenses-tracker-dashboard)
+- **Data Analyst Portfolio (`0xraphael.com`)** — React + Three.js (R3F) + Tailwind CSS bilingual interactive 3D portfolio | [GitHub](https://github.com/0xrphl/Data-Analyst-Portfolio)
+- **Three Stone Gold Diamond Ring** — Parametric SOLIDWORKS CAD design with SOLIDWORKS Visualize ray-traced renders | [GitHub](https://github.com/0xrphl/Three-stone-radiant-cut-diamond-ring-SOLIDWORKS-project)
+- **Intake & CRM System**, **Google Calendar Events Analysis**, **Crypto Portfolio Tracker**, and **Budget & Expenses Dashboard** — Google Sheets + Apps Script + External APIs + Looker Studio BI pipelines.
 
 ## Technologies (Portfolio Stack)
 
@@ -197,7 +199,13 @@ Features volumetric ray-marched rendering with clip planes, contour bands, color
 
 ## Version History
 
-- **V3.4** (November 2026) — Current version
+- **V3.5** (December 2026) — Current version
+  - Reordered all 19 portfolio project cards by technical complexity & engineering impact: **Electric Delta-Kart IoT Telemetry (`LilyGO T-SIM7672G 4G LTE + 3D R3F Dashboard`)** #1 and **Solar Crypto Mining Farm (`Autonomous Surplus Maximization Control`)** #2, followed by AI/GraphRAG systems, 3D WebGL CFD/physics simulations, full-stack platforms, hardware mods, and BI automation pipelines.
+  - Added **Recruiter Category Filter Pills** on the Projects section (*All Projects, IoT & Embedded Systems, AI/Agents & RAG, Mechanical Eng./CAD & CFD, Full-Stack & 3D WebGL, Databases/Vector & Cloud, Data Science/BI & Analytics, Automation & Scripting*) with live project counts and EN/ES localization matching the 3D technology balls palette.
+  - Upgraded Project Cards with a **fluid any-screen-width CSS Grid** (`320px+` mobile, tablet, laptop, and ultra-wide desktop), touch-swipeable carousels with `1 / N` slide badges & compact dots, and expandable descriptions.
+  - Synced latest **Electric Delta-Kart IoT Telemetry** build (`1x–1000x` GPS replay, 2× remote ESP-NOW ESP32 DevKit nodes, Rodrigues 3D gravity decomposition, full circuit schematic + 3 live dashboard screenshots first in carousel).
+
+- **V3.4** (November 2026)
   - Upgraded **Electric Delta-Kart IoT Telemetry (`LilyGO T-SIM7672G V1.1 ESP32-S3`)** with Quad-I2C + 1-Wire instrumentation: **TI INA226 / INA228 48V DC Traction Pack Monitor** (`GPIO 6 SDA / GPIO 7 SCL`, `V/A/W/Wh`), **Red 4-Pin Sensirion SHT31-DIS** (`GPIO 40/39`, `0x44` + CRC-8 + Magnus dew point), **Waterproof M12 DS18B20 1-Wire Probe(s)** (`GPIO 15` + `4.7kΩ` pull-up), **SIM7670G/7672G Multi-GNSS** active 28dBi LNA + UTP Pereira lock, **6-Sensor NVS/SD Calibration Suite**, **10-Subsystem Boot BIST**, concurrent `Kart-Cal-Lab` (`http://192.168.4.1/`) 30 Hz 3D Cube & Live Temp/Humidity oscilloscope dashboard, 8 downloadable datasheets, updated `1780×1130` `circuit_layout_full.{svg,png}`, and 16-image portfolio carousel.
 
 - **V3.3** (August 2026)

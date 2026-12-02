@@ -25,6 +25,7 @@
 #include "sensors/env_sht31.h"
 #include "sensors/temp_ds18b20.h"
 #include "sensors/power_ina22x.h"
+#include "sensors/espnow_receiver.h"
 #include "sensors/gps_sim7672.h"
 #include "sensors/sd_logger.h"
 #include "sensors/power_18650.h"
@@ -39,6 +40,7 @@ RtcDs3231          rtc;
 EnvSht31           sht31;
 TempDs18b20        ds18;
 PowerIna22x        ina48v;
+EspNowReceiver     espnowRx;
 GpsSim7672         gpsModem;
 SdLogger           sdCard;
 Power18650         battery;
@@ -55,10 +57,10 @@ void setup() {
     digitalWrite(BOARD_LED_PIN, HIGH);
 
     Serial.begin(115200);
-    Serial.setTxTimeoutMs(0); // Non-blocking Native USB CDC so loop() never stalls if Serial Monitor closes
+    Serial.setTxTimeoutMs(20); // Allow Native USB CDC FIFO to flush >256-byte lines without dropping characters
 #if defined(ARDUINO_USB_MODE) && (ARDUINO_USB_MODE == 1) && (!defined(ARDUINO_USB_CDC_ON_BOOT) || (ARDUINO_USB_CDC_ON_BOOT == 0))
     USBSerial.begin(115200);
-    USBSerial.setTxTimeoutMs(0);
+    USBSerial.setTxTimeoutMs(20);
 #endif
     delay(800);
 
@@ -94,18 +96,25 @@ void setup() {
     // 8. Initialize SIM7670G / SIM7672G 4G LTE + Multi-GNSS Engine
     gpsModem.begin(state);
 
-    // 9. Initialize Multi-Sensor Calibration Manager + Dual AP_STA Wi-Fi + Local IP Portal
+    // 9. Initialize Multi-Sensor Calibration Manager + Dual AP_STA Wi-Fi + Local IP Portal + ESP-NOW 2-Node RX
     calMgr.begin();
-    netSync.begin(state, sht31, ds18, ina48v, imu, rtc, sdCard, gpsModem, selfTest, calMgr);
+    netSync.begin(state, sht31, ds18, ina48v, imu, rtc, sdCard, gpsModem, espnowRx, selfTest, calMgr);
+    espnowRx.begin(state);
     rtc.update(state);
 
-    // 10. Run 10-Sensor Parametric Boot Self-Test (Wi-Fi, 4G, GNSS, INA22x 48V, SHT31, DS18B20, BMI160, 18650, DS3231, 32GB SD)
+    // 10. Run 11-Sensor Parametric Boot Self-Test & Print Formatted Diagnostic Table
+    battery.update(state);
+    imu.update(state);
+    sht31.update(state);
+    ina48v.update(state);
+    espnowRx.update(state);
     String testReportJson = selfTest.runAllToJson(state);
+    selfTest.printBootTable(state);
     USB_OUT.print(F("[SELF-TEST JSON] "));
-    USB_OUT.println(testReportJson);
+    TelemetrySync::printUsbChunkedLine(testReportJson.c_str());
 
-    // 11. Register Boot Session, 10-Sensor BIST & Full 6-Sensor Calibration JSON in Supabase `kart_sessions`
-    String allCalJson = calMgr.buildAllCalibrationsJson(rtc, imu, sht31, ds18, ina48v, state);
+    // 11. Register Boot Session in Supabase `kart_sessions` (Skipped automatically when ENABLE_SUPABASE_SYNC == 0)
+    String allCalJson = calMgr.buildAllCalibrationsJson(rtc, imu, sht31, ds18, ina48v, espnowRx, state);
     netSync.registerCloudSession(state, testReportJson, allCalJson, gpsModem);
 }
 
@@ -114,6 +123,7 @@ void loop() {
     sht31.update(state);
     ds18.update(state);
     ina48v.update(state);
+    espnowRx.update(state);
     unsigned long now = millis();
 
     // 1. High-Frequency 30 Hz IMU & Local WebSocket Telemetry Loop (Every 33 ms)
@@ -124,7 +134,7 @@ void loop() {
         battery.update(state);
         rtc.update(state);
 
-        char jsonBuf[960];
+        char jsonBuf[1600];
         netSync.broadcastLocal(state, jsonBuf, sizeof(jsonBuf));
 
         // 2. Log to 32GB MicroSD Card at 5 Hz (Every 200 ms) - preserves all CSVs

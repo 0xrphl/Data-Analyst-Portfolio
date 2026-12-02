@@ -29,6 +29,7 @@ public:
         // Check for new incoming client connections
         if (_server.hasClient()) {
             WiFiClient newClient = _server.available();
+            newClient.setNoDelay(true);
             int slot = -1;
             for (int i = 0; i < MAX_WS_CLIENTS; i++) {
                 if (!_active[i] || !_clients[i].connected()) {
@@ -98,17 +99,26 @@ private:
 
     void handleHandshake(int slot) {
         String req = "";
-        while (_clients[slot].available()) {
-            char c = _clients[slot].read();
-            req += c;
+        unsigned long t0 = millis();
+        while (millis() - t0 < 120) {
+            while (_clients[slot].available()) {
+                char c = _clients[slot].read();
+                req += c;
+                if (req.endsWith("\r\n\r\n")) break;
+            }
             if (req.endsWith("\r\n\r\n")) break;
+            delay(1);
         }
 
-        int keyIdx = req.indexOf("Sec-WebSocket-Key: ");
+        // Case-insensitive search for Sec-WebSocket-Key (Chrome/Edge/Safari send lowercase!)
+        String reqLower = req;
+        reqLower.toLowerCase();
+        int keyIdx = reqLower.indexOf("sec-websocket-key:");
         if (keyIdx < 0) return;
 
-        keyIdx += 19;
+        keyIdx += 18;
         int keyEnd = req.indexOf("\r\n", keyIdx);
+        if (keyEnd < 0) keyEnd = req.indexOf('\n', keyIdx);
         if (keyEnd < 0) return;
 
         String clientKey = req.substring(keyIdx, keyEnd);

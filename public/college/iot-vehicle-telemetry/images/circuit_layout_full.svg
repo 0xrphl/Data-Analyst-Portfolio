@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 1130" width="1780" height="1130" font-family="Consolas, 'Courier New', monospace">
-  <rect width="1780" height="1130" fill="#0b1120"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2340 1130" width="2340" height="1130" font-family="Consolas, 'Courier New', monospace">
+  <rect width="2340" height="1130" fill="#0b1120"/>
 
   <!-- Title Banner -->
-  <rect x="18" y="16" width="1744" height="72" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="890" y="45" fill="#f8fafc" font-size="19.5" font-weight="bold" text-anchor="middle">LILYGO T-SIM7672G V1.1 + INA226/228 (48V DC) + DS18B20 + BMI160 + DS3231 + RED SHT31 + 32GB SD + 4G GNSS</text>
-  <text x="890" y="71" fill="#94a3b8" font-size="13.2" text-anchor="middle">SOTA Electric Delta-Kart Telemetry Node | ESP32-S3-WROOM-1 (MCN16R8) | Quad Isolated I2C + 1-Wire Multi-Sensor Architecture</text>
+  <rect x="18" y="16" width="2304" height="72" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1170" y="45" fill="#f8fafc" font-size="19.5" font-weight="bold" text-anchor="middle">LILYGO T-SIM7672G V1.1 + INA226/228 (48V) + DS18B20 + BMI160 + DS3231 + SHT31 + 2× REMOTE ESP-NOW DEVKIT NODES</text>
+  <text x="1170" y="71" fill="#94a3b8" font-size="13.2" text-anchor="middle">SOTA Electric Delta-Kart Telemetry | ESP32-S3 Receiver (STA MAC 28:84:85:38:CB:C4, Ch 1) | Quad I2C + 1-Wire + 2 Standalone ESP32 DevKits</text>
 
   <!-- FAR LEFT BAY TOP: TI INA226 / INA228 48V DC BATTERY MONITOR (SDA=IO6, SCL=IO7, 3V3, GND) -->
   <g>
@@ -125,11 +125,12 @@
 
     <rect x="155" y="178" width="210" height="175" rx="5" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
     <rect x="165" y="188" width="190" height="155" fill="#64748b"/>
-    <text x="260" y="218" fill="#f8fafc" font-size="16" font-weight="bold" text-anchor="middle">ESPRESSIF</text>
-    <text x="260" y="242" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle">ESP32-S3-WROOM-1</text>
-    <text x="260" y="266" fill="#cbd5e1" font-size="11" text-anchor="middle">Dual-Core 240MHz | Wi-Fi + BLE</text>
-    <text x="260" y="294" fill="#bae6fd" font-size="10.5" font-weight="bold" text-anchor="middle">Wi-Fi: FamiliaSanchez. / utp</text>
-    <text x="260" y="325" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">MCN16R8 (16MB / 8MB)</text>
+    <text x="260" y="214" fill="#f8fafc" font-size="15.5" font-weight="bold" text-anchor="middle">ESPRESSIF</text>
+    <text x="260" y="236" fill="#e2e8f0" font-size="12.5" font-weight="bold" text-anchor="middle">ESP32-S3-WROOM-1</text>
+    <text x="260" y="258" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Dual-Core 240MHz | Wi-Fi + BLE</text>
+    <text x="260" y="280" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">Wi-Fi: AP_STA (Ch 1)</text>
+    <text x="260" y="302" fill="#34d399" font-size="9.6" font-weight="bold" text-anchor="middle">ESP-NOW RX: 28:84:85:38:CB:C4</text>
+    <text x="260" y="328" fill="#fef08a" font-size="10.8" font-weight="bold" text-anchor="middle">MCN16R8 (16MB / 8MB)</text>
 
     <rect x="145" y="368" width="46" height="28" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
     <circle cx="168" cy="382" r="7" fill="#1e293b"/>
@@ -290,11 +291,12 @@
     <text x="921" y="739" fill="#fda4af" font-size="8.5" font-weight="bold" text-anchor="middle">SHT31</text>
 
     <!-- Internal 0x44 & 10k Pullups Note Box -->
-    <rect x="962" y="686" width="114" height="66" rx="5" fill="#3b0810" stroke="#fb7185" stroke-width="1.2"/>
-    <text x="1019" y="703" fill="#fef08a" font-size="9" font-weight="bold" text-anchor="middle">ONLY 4 PINS USED</text>
-    <text x="1019" y="718" fill="#f9a8d4" font-size="9.5" font-weight="bold" text-anchor="middle">SDA -&gt; IO40</text>
-    <text x="1019" y="733" fill="#d9f99d" font-size="9.5" font-weight="bold" text-anchor="middle">SCL -&gt; IO39</text>
-    <text x="1019" y="746" fill="#cbd5e1" font-size="8" text-anchor="middle">ADR=0x44 Onboard PCB</text>
+    <rect x="962" y="680" width="114" height="78" rx="5" fill="#3b0810" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="1019" y="696" fill="#fef08a" font-size="8.8" font-weight="bold" text-anchor="middle">ONLY 4 PINS USED</text>
+    <text x="1019" y="711" fill="#f9a8d4" font-size="9.4" font-weight="bold" text-anchor="middle">SDA -&gt; IO40</text>
+    <text x="1019" y="725" fill="#d9f99d" font-size="9.4" font-weight="bold" text-anchor="middle">SCL -&gt; IO39</text>
+    <text x="1019" y="739" fill="#34d399" font-size="8.6" font-weight="bold" text-anchor="middle">Cal Offset: -1.5°C</text>
+    <text x="1019" y="752" fill="#cbd5e1" font-size="7.8" text-anchor="middle">ADR=0x44 Onboard PCB</text>
 
     <!-- Exact 4-Port Header: GND, VCC, SCL, SDA -->
     <g font-size="12" font-weight="bold" text-anchor="end">
@@ -336,7 +338,7 @@
   <path d="M 448 464 L 705 464 L 705 808 L 1290 808 L 1290 772 L 1140 772" stroke="#e879f9" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M 448 496 L 675 496 L 675 817 L 1314 817 L 1314 740 L 1140 740" stroke="#84cc16" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <!-- BOTTOM RIGHT: COMPLETE PINOUT & TELEMETRY SUMMARY TABLE (9 ROWS) -->
-  <rect x="495" y="832" width="915" height="274" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="495" y="832" width="915" height="280" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
   <text x="515" y="856" fill="#f8fafc" font-size="14.5" font-weight="bold">COMPLETE SOTA TELEMETRY &amp; HARDWARE PINOUT MATRIX</text>
 
   <text x="515" y="878" fill="#38bdf8" font-size="11.5" font-weight="bold">WIRE / BUS</text>
@@ -398,5 +400,136 @@
   <text x="640" y="1080" fill="#f8fafc" font-size="11">IO4 (Bat) | IO10/11/18/17(H)</text>
   <text x="870" y="1080" fill="#f8fafc" font-size="11">18650 Holder &amp; SIM7670G/7672G</text>
   <text x="1142" y="1080" fill="#cbd5e1" font-size="11">VBAT V/mV (No %) + Active GNSS + 4G LTE</text>
+
+  <rect x="515" y="1090" width="14" height="10" rx="2" fill="#10b981"/>
+  <text x="536" y="1100" fill="#34d399" font-size="11" font-weight="bold">ESP-NOW 2.4G</text>
+  <text x="640" y="1100" fill="#a7f3d0" font-size="11">RX 28:84:85:38:CB:C4 (Ch 1)</text>
+  <text x="870" y="1100" fill="#f8fafc" font-size="11">2× DevKit (ACS758 + Hall B8:BB:11:58:B6:48)</text>
+  <text x="1142" y="1100" fill="#34d399" font-size="11" font-weight="bold">Amps (A) + Vel (km/h) + θ̇ (rad/s) + θ (°)</text>
+  </g>
+
+  <!-- VERTICAL WIRELESS BOUNDARY DIVIDER -->
+  <line x1="1772" y1="108" x2="1772" y2="1108" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10,7"/>
+  <rect x="1750" y="505" width="44" height="190" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="1772" y="600" fill="#a7f3d0" font-size="11.5" font-weight="bold" text-anchor="middle" transform="rotate(-90 1772 600)">ESP-NOW 2.4 GHz (Ch 1)</text>
+
+  <!-- FAR RIGHT BAY: 2× STANDALONE ESP32 DEVKIT V1 REMOTE ESP-NOW NODES -->
+  <g>
+    <rect x="1796" y="112" width="526" height="994" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+    <text x="2059" y="140" fill="#34d399" font-size="15.5" font-weight="bold" text-anchor="middle">REMOTE ESP-NOW NODES (2× ESP32 DEVKIT V1)</text>
+    <text x="2059" y="160" fill="#a7f3d0" font-size="10.2" text-anchor="middle">Physically Separate Boards -&gt; LilyGO RX STA MAC: 28:84:85:38:CB:C4 (Ch 1)</text>
+    <line x1="1812" y1="172" x2="2306" y2="172" stroke="#1e293b" stroke-width="1.5"/>
+
+    <!-- NODE 1: ESP32 DEVKIT V1 + ACS758 CURRENT SENSOR (AMPERAGE) -->
+    <rect x="1812" y="186" width="494" height="390" rx="12" fill="#172554" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="2059" y="210" fill="#fef3c7" font-size="14" font-weight="bold" text-anchor="middle">NODE 1: ESP32 DEVKIT V1 + ACS758 (CURRENT / AMPS)</text>
+    <text x="2059" y="226" fill="#fcd34d" font-size="9.4" text-anchor="middle">Standalone Sketch: main/espnow_remote_nodes/node1_acs758_current_tx/</text>
+
+    <!-- DevKit V1 #1 PCB -->
+    <rect x="1826" y="240" width="184" height="270" rx="10" fill="#14171a" stroke="#64748b" stroke-width="2.2"/>
+    <rect x="1866" y="252" width="104" height="72" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="1918" y="276" fill="#f8fafc" font-size="10.5" font-weight="bold" text-anchor="middle">ESP-WROOM-32</text>
+    <text x="1918" y="294" fill="#e2e8f0" font-size="9" text-anchor="middle">DOIT DevKit V1</text>
+    <text x="1918" y="310" fill="#fde047" font-size="8.6" font-weight="bold" text-anchor="middle">ESP-NOW TX #1</text>
+    <text x="1888" y="346" fill="#94a3b8" font-size="8.8" font-weight="bold" text-anchor="middle">ADC1 12-Bit</text>
+    <text x="1888" y="362" fill="#cbd5e1" font-size="8.4" text-anchor="middle">512 DC Samples</text>
+    <text x="1888" y="378" fill="#86efac" font-size="8.4" text-anchor="middle">Auto-Zero Drift</text>
+    <text x="1888" y="394" fill="#cbd5e1" font-size="8.4" text-anchor="middle">0.30A Deadband</text>
+    <rect x="1888" y="480" width="60" height="22" rx="3" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="1918" y="495" fill="#0f172a" font-size="8.8" font-weight="bold" text-anchor="middle">USB 5V</text>
+
+    <!-- DevKit #1 Right Pins -->
+    <g font-size="10" font-weight="bold" text-anchor="end">
+      <circle cx="1996" cy="348" r="6" fill="#ef4444" stroke="#fca5a5" stroke-width="1.8"/><text x="1984" y="352" fill="#fca5a5">3V3</text>
+      <circle cx="1996" cy="382" r="6" fill="#475569" stroke="#f8fafc" stroke-width="1.8"/><text x="1984" y="386" fill="#e2e8f0">GND</text>
+      <circle cx="1996" cy="416" r="6" fill="#f59e0b" stroke="#fde047" stroke-width="1.8"/><text x="1984" y="420" fill="#fde047">IO34</text>
+    </g>
+
+    <!-- ACS758 Sensor Module -->
+    <rect x="2076" y="240" width="216" height="270" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+    <text x="2184" y="264" fill="#fef3c7" font-size="12.5" font-weight="bold" text-anchor="middle">ACS758 CURRENT SENSOR</text>
+    <text x="2184" y="280" fill="#fde68a" font-size="9" text-anchor="middle">Hall-Effect (050B/100B | OU1)</text>
+    <rect x="2104" y="292" width="160" height="36" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="2184" y="308" fill="#fef08a" font-size="9.2" font-weight="bold" text-anchor="middle">IP+ &lt;== 48V LOAD ==&gt; IP-</text>
+    <text x="2184" y="322" fill="#fde68a" font-size="8" text-anchor="middle">Wired IN SERIES w/ Traction Bus</text>
+
+    <!-- ACS758 Left Pins -->
+    <g font-size="10" font-weight="bold">
+      <circle cx="2092" cy="348" r="6" fill="#ef4444" stroke="#fca5a5" stroke-width="1.8"/><text x="2104" y="352" fill="#fca5a5">VCC (3.3V)</text>
+      <circle cx="2092" cy="382" r="6" fill="#475569" stroke="#f8fafc" stroke-width="1.8"/><text x="2104" y="386" fill="#e2e8f0">GND</text>
+      <circle cx="2092" cy="416" r="6" fill="#f59e0b" stroke="#fde047" stroke-width="1.8"/><text x="2104" y="420" fill="#fde047">OU1 (Analog)</text>
+      <circle cx="2092" cy="450" r="5" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><text x="2104" y="454" fill="#94a3b8">OU2 (Open)</text>
+    </g>
+    <text x="2184" y="482" fill="#cbd5e1" font-size="8.6" text-anchor="middle">Sens: 40mV/A @5V (scaled 3.3V)</text>
+    <text x="2184" y="498" fill="#86efac" font-size="8.6" font-weight="bold" text-anchor="middle">TX Rate: 4 Hz (250 ms)</text>
+
+    <!-- Node 1 Wires -->
+    <line x1="2002" y1="348" x2="2086" y2="348" stroke="#ef4444" stroke-width="3.5"/>
+    <line x1="2002" y1="382" x2="2086" y2="382" stroke="#94a3b8" stroke-width="3.5"/>
+    <line x1="2002" y1="416" x2="2086" y2="416" stroke="#f59e0b" stroke-width="3.5"/>
+
+    <!-- Node 1 MAC & Telemetry Bar -->
+    <rect x="1826" y="520" width="466" height="44" rx="6" fill="#090d16" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="2059" y="538" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">TX MAC: Auto-Routed (Bindable in /cal)  -&gt;  RX: 28:84:85:38:CB:C4 (Ch 1)</text>
+    <text x="2059" y="555" fill="#cbd5e1" font-size="9" text-anchor="middle">ESP-NOW Payload: 4-Byte float Amperes (espnow_curr_a) | Serial 'c' = Re-Zero</text>
+    <!-- NODE 2: ESP32 DEVKIT V1 + HALL MAGNETIC WHEEL SPEED / THETA-DOT (ANGULAR VELOCITY) -->
+    <rect x="1812" y="592" width="494" height="390" rx="12" fill="#0c2d3e" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="2059" y="616" fill="#cffafe" font-size="13.8" font-weight="bold" text-anchor="middle">NODE 2: ESP32 DEVKIT V1 + WHEEL SPEED / θ̇ (ANG. VEL.)</text>
+    <text x="2059" y="632" fill="#67e8f9" font-size="9.4" text-anchor="middle">Standalone Sketch: main/espnow_remote_nodes/node2_wheel_velocity_theta_tx/</text>
+
+    <!-- DevKit V1 #2 PCB -->
+    <rect x="1826" y="646" width="184" height="270" rx="10" fill="#14171a" stroke="#64748b" stroke-width="2.2"/>
+    <rect x="1866" y="658" width="104" height="72" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="1918" y="682" fill="#f8fafc" font-size="10.5" font-weight="bold" text-anchor="middle">ESP-WROOM-32</text>
+    <text x="1918" y="700" fill="#e2e8f0" font-size="9" text-anchor="middle">DOIT DevKit V1</text>
+    <text x="1918" y="716" fill="#67e8f9" font-size="8.6" font-weight="bold" text-anchor="middle">ESP-NOW TX #2</text>
+    <text x="1888" y="752" fill="#94a3b8" font-size="8.8" font-weight="bold" text-anchor="middle">Rising-Edge Δt</text>
+    <text x="1888" y="768" fill="#cbd5e1" font-size="8.4" text-anchor="middle">Debounce: 113ms</text>
+    <text x="1888" y="784" fill="#86efac" font-size="8.4" text-anchor="middle">Wheel D = 0.80m</text>
+    <text x="1888" y="800" fill="#cbd5e1" font-size="8.4" text-anchor="middle">TX Rate: 1 Hz</text>
+    <rect x="1888" y="886" width="60" height="22" rx="3" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="1918" y="901" fill="#0f172a" font-size="8.8" font-weight="bold" text-anchor="middle">USB 5V</text>
+
+    <!-- DevKit #2 Right Pins -->
+    <g font-size="10" font-weight="bold" text-anchor="end">
+      <circle cx="1996" cy="754" r="6" fill="#ef4444" stroke="#fca5a5" stroke-width="1.8"/><text x="1984" y="758" fill="#fca5a5">3V3</text>
+      <circle cx="1996" cy="788" r="6" fill="#475569" stroke="#f8fafc" stroke-width="1.8"/><text x="1984" y="792" fill="#e2e8f0">GND</text>
+      <circle cx="1996" cy="822" r="6" fill="#06b6d4" stroke="#67e8f9" stroke-width="1.8"/><text x="1984" y="826" fill="#67e8f9">IO27</text>
+    </g>
+
+    <!-- Hall Magnetic Sensor Module -->
+    <rect x="2076" y="646" width="216" height="270" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+    <text x="2184" y="670" fill="#cffafe" font-size="12.2" font-weight="bold" text-anchor="middle">HALL MAGNETIC SENSOR</text>
+    <text x="2184" y="686" fill="#67e8f9" font-size="9" text-anchor="middle">Wheel Magnet Pickup (D = 0.80 m)</text>
+    <rect x="2104" y="698" width="160" height="36" rx="5" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="2184" y="714" fill="#ecfeff" font-size="9.2" font-weight="bold" text-anchor="middle">v = (π·D / Δt) × 3600 km/h</text>
+    <text x="2184" y="728" fill="#a5f3fc" font-size="8.2" text-anchor="middle">θ̇ = (v/3.6) / (D/2) [rad/s]</text>
+
+    <!-- Hall Sensor Left Pins -->
+    <g font-size="10" font-weight="bold">
+      <circle cx="2092" cy="754" r="6" fill="#ef4444" stroke="#fca5a5" stroke-width="1.8"/><text x="2104" y="758" fill="#fca5a5">VCC (3.3V)</text>
+      <circle cx="2092" cy="788" r="6" fill="#475569" stroke="#f8fafc" stroke-width="1.8"/><text x="2104" y="792" fill="#e2e8f0">GND</text>
+      <circle cx="2092" cy="822" r="6" fill="#06b6d4" stroke="#67e8f9" stroke-width="1.8"/><text x="2104" y="826" fill="#67e8f9">DO (Digital)</text>
+    </g>
+    <text x="2184" y="866" fill="#cbd5e1" font-size="8.6" text-anchor="middle">LilyGO integrates θ (0..360°)</text>
+    <text x="2184" y="882" fill="#34d399" font-size="8.6" font-weight="bold" text-anchor="middle">Pre-Bound in espnow_receiver.h</text>
+    <text x="2184" y="898" fill="#94a3b8" font-size="8.2" text-anchor="middle">Wheel D configurable in /cal</text>
+
+    <!-- Node 2 Wires -->
+    <line x1="2002" y1="754" x2="2086" y2="754" stroke="#ef4444" stroke-width="3.5"/>
+    <line x1="2002" y1="788" x2="2086" y2="788" stroke="#94a3b8" stroke-width="3.5"/>
+    <line x1="2002" y1="822" x2="2086" y2="822" stroke="#06b6d4" stroke-width="3.5"/>
+
+    <!-- Node 2 MAC & Telemetry Bar -->
+    <rect x="1826" y="926" width="466" height="44" rx="6" fill="#090d16" stroke="#06b6d4" stroke-width="1.4"/>
+    <text x="2059" y="944" fill="#67e8f9" font-size="9.5" font-weight="bold" text-anchor="middle">PRE-BOUND TX MAC: B8:BB:11:58:B6:48  -&gt;  RX: 28:84:85:38:CB:C4 (Ch 1)</text>
+    <text x="2059" y="961" fill="#cbd5e1" font-size="9" text-anchor="middle">ESP-NOW Payload: 4-Byte float km/h -&gt; espnow_vel_kmh, espnow_omega_rads (θ̇), θ</text>
+
+    <!-- BOTTOM ISOLATION & RF LINK NOTE -->
+    <rect x="1812" y="998" width="494" height="94" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+    <text x="2059" y="1020" fill="#a7f3d0" font-size="11.5" font-weight="bold" text-anchor="middle">WIRELESS ESP-NOW TOPOLOGY &amp; FIRMWARE ISOLATION</text>
+    <text x="1828" y="1040" fill="#ecfdf5" font-size="9.2">• Both ESP32 DevKit V1 boards are physically separate (NO wires to LilyGO).</text>
+    <text x="1828" y="1057" fill="#ecfdf5" font-size="9.2">• Sketches live in main/espnow_remote_nodes/ (NOT flashed to main.ino).</text>
+    <text x="1828" y="1074" fill="#fde047" font-size="9.2" font-weight="bold">• LilyGO runs WIFI_AP_STA (Ch 1) so STA MAC 28:84:85:38:CB:C4 receives both.</text>
   </g>
 </svg>

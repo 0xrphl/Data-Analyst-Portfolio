@@ -63,6 +63,16 @@
 #endif
 
 // Supabase REST API Configuration (< 500 MB Free Tier Optimized)
+// 1 = Active Cloud Sync over Wi-Fi STA or 4G LTE (SIM7672G); 0 = Local-Only 30Hz Mode
+#ifndef ENABLE_SUPABASE_SYNC
+  #define ENABLE_SUPABASE_SYNC        1
+#endif
+#ifndef SUPABASE_ACTIVE_INTERVAL_MS
+  #define SUPABASE_ACTIVE_INTERVAL_MS 4000UL   // 4 s when moving or during first 3 min bench test
+#endif
+#ifndef SUPABASE_IDLE_INTERVAL_MS
+  #define SUPABASE_IDLE_INTERVAL_MS   30000UL  // 30 s when parked/idle (220 MB SIM data saver)
+#endif
 #ifndef SUPABASE_URL
   #define SUPABASE_URL          "https://tapjoxeplcyeohsnrmnl.supabase.co"
 #endif
@@ -93,6 +103,7 @@
 #define SHT31_SCL_PIN           39      // GPIO 39 (Right Header Pin 10 - SCL)
 #define SHT31_ADDR_DEFAULT      0x44    // Factory PCB hardwired address (no external ADR pin needed)
 #define SHT31_ADDR_ALT          0x45    // Auto-scan fallback if solder jumper bridged on back
+#define SHT31_DEFAULT_TEMP_OFFSET_C  -1.5000f  // Bench-calibrated temperature offset (-1.5 °C)
 
 // Bus 3 (Maxim 1-Wire): DS18B20 Waterproof Thermal Probe(s) (VDD=3V3, GND=GND, DATA + 4.7k pull-up to 3V3)
 // Free Left Header 1-Wire GPIOs: GPIO 15 (Pin 8), GPIO 16 (Pin 9), GPIO 8 (Pin 10)
@@ -102,10 +113,18 @@
 
 // Bus 4 (Open-Drain I2C): TI INA226 / INA228 48V DC Traction Battery Voltage, Current & Power Monitor
 // Connected on Left Header: VCC=3V3 (Pin 1), GND=GND (Pin 2), SDA=GPIO 6 (Pin 6), SCL=GPIO 7 (Pin 7)
-#define INA22X_SDA_PIN          6       // GPIO 6 (Left Header Pin 6 - SDA)
-#define INA22X_SCL_PIN          7       // GPIO 7 (Left Header Pin 7 - SCL)
-#define INA22X_DEFAULT_ADDR     0x40    // A0=GND, A1=GND default (auto-scans 0x40..0x4F)
-#define INA22X_DEFAULT_SHUNT_OHM 0.100f // Default 0.100 Ohm (R100); configurable in /cal for high-A shunts
+#define INA22X_SDA_PIN               6            // GPIO 6 (Left Header Pin 6 - SDA)
+#define INA22X_SCL_PIN               7            // GPIO 7 (Left Header Pin 7 - SCL)
+#define INA22X_DEFAULT_ADDR          0x40         // A0=GND, A1=GND default (auto-scans 0x40..0x4F)
+#define INA22X_DEFAULT_SHUNT_OHM     0.100f       // Default 0.100 Ohm (R100); configurable in /cal for high-A shunts
+// Bench-verified 2-point calibration constants (`voltaje medido vs voltaje real.xlsx`, RMSE = 4.28 mV):
+//   V_corr = INA22X_DEFAULT_VBUS_SCALE * (V_ina * VBUS_DIV) + INA22X_DEFAULT_VBUS_OFFSET_V
+#define INA22X_DEFAULT_VBUS_SCALE    0.9956008335f
+#define INA22X_DEFAULT_VBUS_OFFSET_V 0.4829914332f
+
+// ESP-NOW 2-Node Wireless Receiver Defaults (Node 1: Current Sensor, Node 2: Wheel Velocity / Theta-dot)
+#define ESPNOW_DEFAULT_WHEEL_DIAM_M  0.80f        // Default wheel diameter in meters (8.Transmisor_con_lectura_de_sensor)
+#define ESPNOW_NODE_TIMEOUT_MS       6000UL       // Mark remote ESP-NOW node stale after 6 s without packets
 
 // Onboard 18650 Battery & Solar Input ADC (Left Header Pins 4 & 5)
 #define BOARD_BAT_ADC_PIN       4       // GPIO 4 (x2 hardware divider)
@@ -180,6 +199,7 @@ struct KartTelemetry {
     // Dallas/Maxim DS18B20 1-Wire Probe(s) (Controller T_ctrl + Optional Motor T_motor)
     bool     ds18Ready        = false;
     uint8_t  ds18Pin          = DS18B20_DEFAULT_PIN;
+    uint8_t  ds18LineState    = 0;      // 0=Unchecked, 1=PullupOK_NoProbe, 2=StuckLow_Short, 3=ProbeActive
     uint8_t  ds18Count        = 0;      // 1 or 2 probes on the same 1-Wire pin
     float    ds18CtrlRawC     = 0.0f;
     float    ds18MotorRawC    = 0.0f;
@@ -204,22 +224,44 @@ struct KartTelemetry {
     float    inaDieTempC      = 0.0f;   // INA228 internal die temperature (°C)
 
 
-    // 6-DOF IMU & Attitude
+    // 6-DOF IMU & Attitude (Fixed Zero-Plane + Clockwise 0..360 deg Heading)
+    bool     imuReady               = false;
+    bool     imuZeroPlaneCalibrated = false;
+    uint8_t  imuAddr                = 0x68;
     float    ax = 0.0f, ay = 0.0f, az = 1.0f;
     float    gx = 0.0f, gy = 0.0f, gz = 0.0f;
     float    roll = 0.0f, pitch = 0.0f, yaw = 0.0f;
-    float    peakG            = 1.0f;
-    float    vibRms           = 0.0f;
+    float    headingCwDeg           = 0.0f; // 0.0..360.0 deg Clockwise over fixed Zero Plane
+    float    peakG                  = 1.0f;
+    float    vibRms                 = 0.0f;
+
+    // ESP-NOW 2-Node Wireless Telemetry Receiver (LilyGO T-SIM7672G Receiver)
+    // Node 1: Remote Current Sensor ESP32 | Node 2: Wheel Linear Speed / Angular Velocity (theta_dot) ESP32
+    bool     espnowReady            = false;
+    uint8_t  espnowChannel          = 1;
+    char     espnowRxMac[18]        = "00:00:00:00:00:00";
+    bool     espnowCurrOnline       = false;
+    float    espnowCurrRawA         = 0.0f;
+    float    espnowCurrA            = 0.0f;
+    uint32_t espnowCurrPkts         = 0;
+    char     espnowCurrMac[18]      = "UNBOUND";
+    bool     espnowVelOnline        = false;
+    float    espnowVelKmh           = 0.0f;
+    float    espnowOmegaRads        = 0.0f; // Angular velocity theta_dot (rad/s)
+    float    espnowThetaDeg         = 0.0f; // Cumulative / reported angle theta (deg)
+    uint32_t espnowVelPkts          = 0;
+    char     espnowVelMac[18]       = "UNBOUND";
+    uint32_t espnowTotalPkts        = 0;
 
     // SIM7670G / SIM7672G Multi-GNSS & UTP Place Confirmation
     bool     modemAwake       = false;
     bool     gnssPowered      = false;
     uint8_t  lteRegStatus     = 0;
     int16_t  lteCsq           = 99;
-    double   lat              = UTP_REF_LAT;
-    double   lon              = UTP_REF_LON;
+    double   lat              = 0.0;       // 0.0 until real GNSS 2D/3D fix (never log hardcoded boot UTP coords)
+    double   lon              = 0.0;
     float    speedKmh         = 0.0f;
-    float    altM             = UTP_REF_ALT_M;
+    float    altM             = 0.0f;
     float    courseDeg        = 0.0f;
     uint8_t  satellites       = 0;
     uint8_t  satsInView       = 0;

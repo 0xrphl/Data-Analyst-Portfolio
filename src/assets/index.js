@@ -189,6 +189,7 @@ import heatTransferSolidCube from "./heat-transfer-solid-cube.jpg";
 // IoT Vehicle Telemetry project assets
 import iotTelemetryDashboard3d from "./iot-telemetry-dashboard-3d.jpg";
 import iotTelemetryDashboard2d from "./iot-telemetry-dashboard-2d.jpg";
+import iotTelemetryDashboardGps from "./iot-telemetry-dashboard-gps.jpg";
 import iotTelemetryCircuitDiagrams from "./iot-telemetry-circuit-diagrams.jpg";
 import iotKartCircuitLayout from "./iot-kart-circuit-layout.png";
 import iotKartHardware1 from "./iot-kart-hardware-1.jpg";
@@ -420,6 +421,7 @@ export {
   // IoT Vehicle Telemetry exports
   iotTelemetryDashboard3d,
   iotTelemetryDashboard2d,
+  iotTelemetryDashboardGps,
   iotTelemetryCircuitDiagrams,
   iotKartCircuitLayout,
   iotKartHardware1,

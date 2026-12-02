@@ -71,6 +71,7 @@ public:
 
     bool update(KartTelemetry &t) {
         if (!_ready) {
+            t.imuReady = false;
             unsigned long now = millis();
             if (now - _lastRetryMs < 2000) return false;
             _lastRetryMs = now;
@@ -81,8 +82,11 @@ public:
         uint8_t raw[12] = {0};
         if (!readRegs(BMI160_REG_GYR_X_LSB, raw, 12)) {
             _ready = false;
+            t.imuReady = false;
             return false;
         }
+        t.imuReady = true;
+        t.imuAddr  = _addr;
 
         int16_t rawGx = (int16_t)((raw[1] << 8) | raw[0]);
         int16_t rawGy = (int16_t)((raw[3] << 8) | raw[2]);

@@ -203,6 +203,14 @@
   -webkit-text-fill-color: transparent;
 }
 
+.cyan-text-gradient {
+  background: #00d2ff;
+  background: -webkit-linear-gradient(to top, #0284c7, #38bdf8);
+  background: linear-gradient(to top, #0284c7, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 
 /* Glassmorphism card with aggressive pointer-tracking gradient */
 .glass-card {
@@ -962,7 +970,7 @@
 /* Mobile: always show arrows (no hover on touch) */
 @media (hover: none) and (pointer: coarse), (max-width: 768px) {
   .carousel-arrow {
-    opacity: 0.8;
+    opacity: 0.85;
     width: 32px;
     height: 32px;
   }
@@ -974,6 +982,69 @@
   .carousel-dot {
     width: 7px;
     height: 7px;
+  }
+}
+
+/* Compact dot indicators for 9+ slide carousels so they never overflow narrow mobile cards */
+.carousel-dots {
+  max-width: calc(100% - 20px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.carousel-dots::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-dots-compact {
+  gap: 4px;
+  padding: 3px 7px;
+}
+
+.carousel-dots-compact .carousel-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   PROJECTS GRID & CATEGORY PILLS - Any Screen Width
+   ============================================ */
+
+.projects-category-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.projects-category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .projects-category-scroll {
+    overflow-x: visible;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 680px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1080px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
   }
 }
 

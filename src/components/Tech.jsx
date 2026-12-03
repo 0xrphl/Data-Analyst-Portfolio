@@ -27,7 +27,27 @@ const Tech = () => {
   const [touchPosition, setTouchPosition] = useState({ x: 0, y: 0 });
   const [showTooltip, setShowTooltip] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [canvasReady, setCanvasReady] = useState(false);
   const techRef = useRef(null);
+
+  useEffect(() => {
+    const el = techRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setCanvasReady(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCanvasReady(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "500px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 499px)");
@@ -231,6 +251,7 @@ const Tech = () => {
       </div>
 
     <div style={{ ...canvasStyle, overflow: 'hidden' }} className="relative">
+      {canvasReady && (
         <Canvas
           key={activeCategory}
           style={{ width: '100%', height: '100%' }}
@@ -275,6 +296,7 @@ const Tech = () => {
             </Suspense>
           ))}
         </Canvas>
+      )}
       </div>
       {showTooltip && touchedTitle && <Tooltip title={touchedTitle} position={touchPosition} />}
       {hoveredTitle && <Tooltip title={hoveredTitle} position={mousePosition} />}

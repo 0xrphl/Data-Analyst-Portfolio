@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom';
 import { HERO_SLIDES } from '../constants';
 import { useProducts } from '../hooks/useProducts';
 
+const HERO_FALLBACK_IMG = '/store/assets/products/1/mossglow-lamp-1.jpg';
+
 const StoreHero = ({ totalCount: propTotalCount }) => {
   const [current, setCurrent] = useState(0);
+  const [failedSlides, setFailedSlides] = useState({});
   const { products } = useProducts();
   const totalCount = propTotalCount !== undefined ? propTotalCount : products.length;
 
@@ -15,22 +18,30 @@ const StoreHero = ({ totalCount: propTotalCount }) => {
   }, []);
 
   const slide = HERO_SLIDES[current];
+  const slideImgSrc = failedSlides[current] ? HERO_FALLBACK_IMG : slide.image;
 
   return (
-    <section className="relative h-[85vh] min-h-[600px] overflow-hidden">
+    <section className="relative h-[85vh] min-h-[600px] overflow-hidden bg-black">
       {/* Background slides */}
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
-          initial={{ opacity: 0, scale: 1.1 }}
+          initial={{ opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="absolute inset-0"
         >
           <img
-            src={slide.image}
+            src={slideImgSrc}
             alt={slide.title}
+            fetchpriority={current === 0 ? 'high' : 'auto'}
+            decoding="async"
+            onError={() => {
+              if (!failedSlides[current]) {
+                setFailedSlides((prev) => ({ ...prev, [current]: true }));
+              }
+            }}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30" />

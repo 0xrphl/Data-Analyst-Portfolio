@@ -2,14 +2,8 @@ import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 
-// Lazy load components that aren't immediately visible
-const About = lazy(() => import('./components/About'));
-const Experience = lazy(() => import('./components/Experience'));
-const Tech = lazy(() => import('./components/Tech'));
-const Works = lazy(() => import('./components/Works'));
-const Feedbacks = lazy(() => import('./components/Feedbacks'));
-const Contact = lazy(() => import('./components/Contact'));
-const StarsCanvas = lazy(() => import('./components/canvas/Stars'));
+// Lazy load every top-level route so /store (3dagoralab.com) never downloads Three.js or portfolio assets
+const MainSite = lazy(() => import('./pages/MainSite'));
 const SolarMiningCluster = lazy(() => import('./pages/SolarMiningCluster'));
 const HeatTransferSim = lazy(() => import('./pages/HeatTransfer/HeatTransferSim'));
 const HydraulicsLabApp = lazy(() => import('./pages/HydraulicsLab/HydraulicsLabApp'));
@@ -19,31 +13,6 @@ const PoliticsChallenge1 = lazy(() => import('./pages/college/PoliticsChallenge1
 const PoliticsChallenge2 = lazy(() => import('./pages/college/PoliticsChallenge2'));
 const DataEngUngrd = lazy(() => import('./pages/college/DataEngUngrd'));
 const HeatTransferParker = lazy(() => import('./pages/college/HeatTransferParker'));
-
-
-
-// Import immediately needed components normally
-import { Hero, Navbar } from './components';
-
-const MainSite = () => (
-  <div className="relative z-0 bg-primary">
-    <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-      <Navbar />
-      <Hero />
-    </div>
-    <Suspense fallback={<div>Loading...</div>}>
-      <About />
-      <Experience />
-      <Tech />
-      <Works />
-      <Feedbacks />
-      <div className="relative z-0">
-        <Contact />
-        <StarsCanvas />
-      </div>
-    </Suspense>
-  </div>
-);
 
 // Domain detector: 3dagoralab.com → redirect to /store
 const DomainRedirect = () => {
@@ -67,8 +36,15 @@ const App = () => {
       <BrowserRouter>
         <DomainRedirect />
         <Routes>
-          {/* ── Portfolio routes (UNTOUCHED) ── */}
-          <Route path="/" element={<MainSite />} />
+          {/* ── Portfolio routes ── */}
+          <Route
+            path="/"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-primary" />}>
+                <MainSite />
+              </Suspense>
+            }
+          />
           <Route
             path="/solar-mining-cluster"
             element={
